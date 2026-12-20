@@ -1,0 +1,23 @@
+name: Check main pull request
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions: {}
+
+jobs:
+  source:
+    name: Require PandaLED dev
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify source repository and branch
+        env:
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          HEAD_BRANCH: ${{ github.head_ref }}
+        run: |
+          if [[ "$HEAD_REPO" != "$GITHUB_REPOSITORY" || "$HEAD_BRANCH" != dev ]]; then
+            echo "::error::Only the PandaLED dev branch can be merged into main."
+            exit 1
+          fi
