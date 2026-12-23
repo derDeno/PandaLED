@@ -1,6 +1,11 @@
 .pio/
+managed_components/
+sdkconfig.*
+!sdkconfig.defaults
 .vscode/
 build/
 compile_commands.json
 .env
 __pycache__/
+/lighting_test
+/lighting_test.exe
